@@ -34,14 +34,12 @@ module program_counter_tb();
       else $display("FAIL: program counter does not reset");
     @(negedge clk);
     reset = 0;
-    $display("pc test 1 finished");
 
     // ---- Test 2: Test default increment ----
     @(negedge clk);
     assert (pc == `RESET_VECTOR + 32'd4)
       else $display("FAIL: program counter did not increment");
 
-    $display("pc test 2 finished");
     // ---- Test 3: Test jump when jump high ----
     @(negedge clk);
     jump_target = 32'h12345678;
@@ -50,7 +48,6 @@ module program_counter_tb();
     assert (pc == 32'h12345678) // could be X or old value
       else $display("FAIL: program counter failed to jump");
 
-    $display("pc test 3 finished");
     // ---- Test 4: Test reset overrides jump ----
     @(negedge clk);
     reset = 1;
@@ -58,15 +55,14 @@ module program_counter_tb();
     assert (pc == `RESET_VECTOR)
       else $display("FAIL: program counter failed to reset");
 
-    $display("pc test 4 finished");
     // ---- Test 5: Test no jump when jump low ----
     @(negedge clk);
     reset = 0;
+    jump = 0;
     @(negedge clk);
-    //assert (pc != jump_target)
-    //  else $display("FAIL: program counter jumped when shouldn't have");
+    assert (pc != jump_target)
+      else $display("FAIL: program counter jumped when shouldn't have");
 
-    $display("pc test 5 finished");
     $display("Program counter tests finished.");
     $finish;
   end
