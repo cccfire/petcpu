@@ -110,6 +110,17 @@ module main
     .input_value (mem_rd),
     .current_value (current_value)
   );
+
+  // instantiate decoder
+
+  ex_pkg decoded;
+
+  decoder decoder (
+    .clk (clk),
+    .reset (reset),
+    .op (current_instruction),
+    .decoded (decoded)
+  );
   
 endmodule : main 
 
