@@ -1,5 +1,4 @@
 `include "src/riscv32i_defs.svh"
-`define RESET_VECTOR 32'h00000000
 module main
 (
   input logic clk
