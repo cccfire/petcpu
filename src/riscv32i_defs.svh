@@ -13,6 +13,8 @@
 `define OPCODE_JALR 7'b1100111
 `define OPCODE_LUI 7'b0110111
 `define OPCODE_AUIPC 7'b0010111
+`define OPCODE_FENCE 7'b0001111
+`define OPCODE_ECALLBREAK 7'b1110011
 
 // R-type ALU ops
 `define RALU_ADD 4'd1
@@ -67,6 +69,7 @@
 `define OPTYPE_JALR 4'd7
 `define OPTYPE_LUI 4'd8
 `define OPTYPE_AUIPC 4'd9
+`define OPTYPE_IGNORE 4'd10
 
 typedef struct packed {
   bit [3:0] optype;
